@@ -240,7 +240,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (listaCarrito) {
         renderizarCarrito();
-    }
+    }}
 
     if (btnVaciarCarrito) {
         btnVaciarCarrito.addEventListener("click", () => {
