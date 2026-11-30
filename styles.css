@@ -1,9 +1,16 @@
+/* Importación de Google Fonts (Consigna 3) */
+@import url('https://googleapis.com');
+
 /* Reseteo general */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: 'Poppins', Arial, Helvetica, sans-serif;
+}
+
+h1, h2, h3, .logo {
+    font-family: 'Montserrat', sans-serif;
 }
 
 body {
@@ -25,6 +32,19 @@ header {
     z-index: 100;
 }
 
+.div-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.div-logo img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
 .logo {
     color: #ffffff;
     font-size: 22px;
@@ -35,6 +55,7 @@ header {
 
 .header-nav ul {
     display: flex;
+    align-items: center;
     list-style: none;
     gap: 20px;
 }
@@ -42,17 +63,18 @@ header {
 .header-nav a {
     color: #ffffff;
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 500;
     transition: color 0.3s ease;
 }
 
-.header-nav a:hover {
-    color: #ff4757; /* Un rojo moderno para destacar */
+.header-nav a:hover,
+.header-nav a:focus {
+    color: #ff4757;
 }
 
-/* Sección de Inicio / Bienvenida */
+/* Sección de Inicio / Bienvenida (Propiedad background cumplida) */
 .inicio {
-    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://unsplash.com') no-repeat center center/cover;
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.9), rgba(255, 71, 87, 0.85));
     color: #ffffff;
     text-align: center;
     padding: 80px 20px;
@@ -69,7 +91,7 @@ header {
     margin: 0 auto;
 }
 
-/* Sección Productos */
+/* Sección Productos - FLEXBOX (Consigna 4) */
 .productos-seccion {
     padding: 60px 5%;
 }
@@ -81,10 +103,9 @@ header {
     color: #1a1a1a;
 }
 
-/* Grilla de Tarjetas */
 .contenedor-tarjetas {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 30px;
     justify-content: center;
 }
@@ -95,18 +116,23 @@ header {
     border-radius: 8px;
     padding: 20px;
     text-align: center;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    flex: 1 1 280px;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
 }
 
 .card img {
-    max-width: 100%;
-    height: auto;
+    width: 100%;
+    height: 240px;
     border-radius: 4px;
     margin-bottom: 15px;
     object-fit: cover;
@@ -131,7 +157,7 @@ header {
     margin: 10px 0;
 }
 
-/* Botón Agregar al Carrito */
+/* Botón General */
 .btn {
     background-color: #2f3542;
     color: #ffffff;
@@ -145,31 +171,39 @@ header {
     transition: background-color 0.3s ease;
 }
 
-.btn:hover {
+.btn:hover,
+.btn:focus {
     background-color: #ff4757;
 }
 
-/* Pie de Página */
-footer {
-    background-color: #1a1a1a;
-    color: #888888;
-    text-align: center;
-    padding: 20px;
-    margin-top: 40px;
-    font-size: 14px;
+/* Sección Reseñas - GRID (Consigna 4) */
+.resenas-seccion {
+    padding: 60px 5%;
+    background-color: #ffffff;
+    border-top: 1px solid #e1e1e1;
 }
 
-/* Diseño Responsivo para Celulares */
-@media (max-width: 600px) {
-    header {
-        flex-direction: column;
-        gap: 10px;
-        text-align: center;
-    }
-    .inicio h1 {
-        font-size: 26px;
-    }
+.contenedor-resenas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
 }
+
+.resena-card {
+    background-color: #f4f4f9;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.resena-card h3 {
+    margin-bottom: 8px;
+    color: #1a1a1a;
+}
+
 /* Estilos para el Personalizador Dinámico */
 .personalizar-seccion {
     background-color: #ffffff;
@@ -191,7 +225,6 @@ footer {
     min-width: 300px;
 }
 
-/* El molde de la remera interactiva */
 #remera-virtual {
     width: 100%;
     height: 350px;
@@ -200,17 +233,15 @@ footer {
     align-items: center;
     justify-content: center;
     transition: all 0.4s ease;
-    box-shadow: inset 0 0 20px rgba(0,0,0,0.1), 0 4px 15px rgba(0,0,0,0.05);
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.1), 0 4px 15px rgba(0, 0, 0, 0.05);
     position: relative;
     border: 2px solid #ddd;
 }
 
-/* Cambios dinámicos de fondo */
 .remera-blanca { background-color: #ffffff; }
 .remera-gris { background-color: #b2bec3; }
 .remera-negra { background-color: #2d3436; }
 
-/* El área de la estampa */
 #estampa-texto {
     border: 2px dashed #ff4757;
     padding: 20px;
@@ -223,41 +254,153 @@ footer {
     color: #333;
 }
 
-/* Inversión de color del texto si la remera es negra */
 .remera-negra #estampa-texto {
     color: #ffffff;
     border-color: #ffffff;
 }
 
-/* Formulario de controles */
-.controles form {
+.controles form,
+.contacto-seccion form {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-.controles label {
-    font-weight: bold;
+.controles label,
+.contacto-seccion label {
+    font-weight: 600;
     color: #2f3542;
     margin-top: 5px;
 }
 
-.controles select, .controles input {
+.controles select,
+.controles input,
+.contacto-seccion input,
+.contacto-seccion textarea {
     padding: 12px;
     border: 1px solid #ccc;
     border-radius: 8px;
     font-size: 15px;
     outline: none;
+    width: 100%;
 }
 
-.controles input:focus {
+.controles input:focus,
+.contacto-seccion input:focus,
+.contacto-seccion textarea:focus {
     border-color: #ff4757;
 }
 
 .cart-menu {
     font-weight: bold;
     color: #ff4757;
-    background-color: rgba(255, 71, 87, 0.1);
+    background-color: rgba(255, 71, 87, 0.15);
     padding: 5px 12px;
     border-radius: 15px;
 }
+
+/* Sección Contacto y Carrito */
+.contacto-seccion,
+.carrito-seccion {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.item-carrito {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.item-info {
+    flex: 1;
+}
+
+.item-controles {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.item-controles button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2f3542;
+    color: #fff;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.item-controles .btn-eliminar {
+    background-color: #ff4757;
+}
+
+.resumen-carrito {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-end;
+}
+
+.botones-carrito {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    max-width: 450px;
+}
+
+/* Pie de Página */
+footer {
+    background-color: #1a1a1a;
+    color: #888888;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+/* Diseño Responsivo con Media Queries (Consigna 4) */
+@media (max-width: 768px) {
+    .contacto-seccion,
+    .carrito-seccion {
+        margin: 20px 15px;
+        padding: 20px;
+    }
+
+    .item-carrito {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .botones-carrito {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .header-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .inicio h1 {
+        font-size: 26px;
+    }
+}
+
