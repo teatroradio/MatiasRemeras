@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. ESTADO GLOBAL DEL CARRITO (Persistente en localStorage)
     let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
 
     function guardarCarrito() {
@@ -8,146 +7,108 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function actualizarContador() {
-        const contadorCarrito = document.getElementById("contador-carrito");
-        if (contadorCarrito) {
-            const totalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
-            contadorCarrito.textContent = totalItems;
+        const contador = document.getElementById("contador-carrito");
+        if (contador) {
+            const total = carrito.reduce((acc, el) => acc + el.cantidad, 0);
+            contador.textContent = total;
         }
     }
 
-    function agregarAlCarrito(producto) {
-        const existente = carrito.find(item => item.id === producto.id);
-        if (existente) {
-            existente.cantidad++;
-        } else {
-            carrito.push({ ...producto, cantidad: 1 });
-        }
-        guardarCarrito();
-        mostrarNotificacion(`"${producto.titulo}" agregada al carrito 🛒`);
-    }
-
-    // Mensaje no intrusivo en el DOM
-    function mostrarNotificacion(mensaje) {
+    function mostrarAviso(texto) {
         let aviso = document.getElementById("notificacion-dom");
         if (!aviso) {
             aviso = document.createElement("div");
             aviso.id = "notificacion-dom";
-            aviso.style.cssText = "position:fixed; bottom:20px; right:20px; background:#222; color:#fff; padding:12px 20px; border-radius:8px; z-index:1000; box-shadow:0 4px 10px rgba(0,0,0,0.3); font-family:inherit;";
+            Object.assign(aviso.style, {
+                position: "fixed",
+                bottom: "20px",
+                right: "20px",
+                background: "#222",
+                color: "#fff",
+                padding: "12px 20px",
+                borderRadius: "8px",
+                zIndex: "1000"
+            });
             document.body.appendChild(aviso);
         }
-        aviso.textContent = mensaje;
+        aviso.textContent = texto;
         aviso.style.display = "block";
-        setTimeout(() => {
-            aviso.style.display = "none";
-        }, 2500);
+        setTimeout(() => { aviso.style.display = "none"; }, 2500);
+    }
+
+    function agregarAlCarrito(prod) {
+        const existe = carrito.find(item => item.id === prod.id);
+        if (existe) {
+            existe.cantidad++;
+        } else {
+            carrito.push({ ...prod, cantidad: 1 });
+        }
+        guardarCarrito();
+        mostrarAviso(`"${prod.titulo}" agregada al carrito`);
     }
 
     actualizarContador();
 
-    // 2. FETCH API: CARGAR PRODUCTOS DESDE productos.json
-    const contenedorProductos = document.getElementById("contenedor-productos");
-
-    const productosRespaldo = [
-        {
-            id: 1,
-            titulo: "Remeras blancas",
-            descripcion: "Remera blanca estampada",
-            precio: 8000,
-            imagen: "img/remera.jpg.jpeg",
-            alt: "imagen remera blanca"
-        },
-        {
-            id: 2,
-            titulo: "Remeras grises",
-            descripcion: "Remera gris estampada",
-            precio: 9500,
-            imagen: "img/remeragris.jpg.jpeg",
-            alt: "imagen remera gris"
-        },
-        {
-            id: 3,
-            titulo: "Remeras negras",
-            descripcion: "Remera negra estampada",
-            precio: 11000,
-            imagen: "img/remeranegra.jpg.png",
-            alt: "imagen remera negra"
-        }
-    ];
-
-    function dibujarProductos(lista) {
-        if (!contenedorProductos) return;
-        contenedorProductos.innerHTML = "";
-        lista.forEach(prod => {
-            const article = document.createElement("article");
-            article.className = "card text-dark";
-            article.innerHTML = `
-                <img src="${prod.imagen}" alt="${prod.alt || prod.titulo}" width="300" />
-                <h3>${prod.titulo}</h3>
-                <p>${prod.descripcion}</p>
-                <p class="precio">$${prod.precio}</p>
-                <button class="btn btn-carrito bg-secondary text-dark">Agregar al carrito</button>
-            `;
-
-            const btn = article.querySelector(".btn-carrito");
-            btn.addEventListener("click", () => {
-                agregarAlCarrito({
-                    id: `base-${prod.id}`,
-                    titulo: prod.titulo,
-                    precio: prod.precio,
-                    imagen: prod.imagen
+    const contenedor = document.getElementById("contenedor-productos");
+    if (contenedor) {
+        fetch("./productos.json")
+            .then(res => res.json())
+            .then(productos => {
+                contenedor.innerHTML = "";
+                productos.forEach(p => {
+                    const card = document.createElement("article");
+                    card.className = "card";
+                    card.innerHTML = `
+                        <img src="${p.imagen}" alt="${p.alt}" width="300">
+                        <h3>${p.titulo}</h3>
+                        <p>${p.descripcion}</p>
+                        <p class="precio">$${p.precio}</p>
+                        <button class="btn btn-carrito">Agregar al carrito</button>
+                    `;
+                    card.querySelector(".btn-carrito").addEventListener("click", () => {
+                        agregarAlCarrito({
+                            id: `base-${p.id}`,
+                            titulo: p.titulo,
+                            precio: p.precio,
+                            imagen: p.imagen
+                        });
+                    });
+                    contenedor.appendChild(card);
                 });
-            });
-
-            contenedorProductos.appendChild(article);
-        });
-    }
-
-    if (contenedorProductos) {
-        const rutaJson = window.location.pathname.includes("/pages/") ? "../productos.json" : "./productos.json";
-
-        fetch(rutaJson)
-            .then(response => {
-                if (!response.ok) throw new Error("Error al leer productos.json");
-                return response.json();
             })
-            .then(productos => dibujarProductos(productos))
-            .catch(() => dibujarProductos(productosRespaldo));
+            .catch(err => console.error(err));
     }
 
+    const colorSel = document.getElementById("color-select");
+    const txtInput = document.getElementById("texto-remera");
+    const talleSel = document.getElementById("talle-select");
+    const remera = document.getElementById("remera-virtual");
+    const estampa = document.getElementById("estampa-texto");
+    const btnPers = document.getElementById("btn-agregar-personalizada");
 
-    // 3. PERSONALIZADOR DE REMERAS
-    const colorSelect = document.getElementById("color-select");
-    const inputTexto = document.getElementById("texto-remera");
-    const talleSelect = document.getElementById("talle-select");
-    const remeraVirtual = document.getElementById("remera-virtual");
-    const estampaTexto = document.getElementById("estampa-texto");
-    const btnAgregarPersonalizada = document.getElementById("btn-agregar-personalizada");
-
-    if (colorSelect && remeraVirtual) {
-        colorSelect.addEventListener("change", (e) => {
-            const colorElegido = e.target.value;
-            remeraVirtual.classList.remove("remera-blanca", "remera-gris", "remera-negra");
-            if (colorElegido === "blanca") remeraVirtual.classList.add("remera-blanca");
-            if (colorElegido === "gris") remeraVirtual.classList.add("remera-gris");
-            if (colorElegido === "negra") remeraVirtual.classList.add("remera-negra");
+    if (colorSel && remera) {
+        colorSel.addEventListener("change", (e) => {
+            remera.className = `remera-${e.target.value}`;
         });
     }
 
-    if (inputTexto && estampaTexto) {
-        inputTexto.addEventListener("input", (e) => {
-            const textoUsuario = e.target.value;
-            estampaTexto.textContent = textoUsuario.trim() === "" ? "Tu Frase Aquí" : textoUsuario;
+    if (txtInput && estampa) {
+        txtInput.addEventListener("input", (e) => {
+            const val = e.target.value.trim();
+            estampa.textContent = val === "" ? "Tu Manifiesto Aquí" : val;
         });
     }
 
-    if (btnAgregarPersonalizada) {
-        btnAgregarPersonalizada.addEventListener("click", () => {
-            const color = colorSelect ? colorSelect.value : "blanca";
-            const talle = talleSelect ? talleSelect.value : "M";
-            const frase = inputTexto && inputTexto.value.trim() !== "" ? inputTexto.value.trim() : "Sin frase";
+    if (btnPers) {
+        btnPers.addEventListener("click", () => {
+            const color = colorSel ? colorSel.value : "blanca";
+            const talle = talleSel ? talleSel.value : "M";
+            const frase = txtInput && txtInput.value.trim()
+                ? txtInput.value.trim()
+                : "Sin frase";
 
-            const preciosPorColor = { blanca: 8000, gris: 9500, negra: 11000 };
-            const imagenesPorColor = {
+            const precios = { blanca: 8000, gris: 9500, negra: 11000 };
+            const fotos = {
                 blanca: "img/remera.jpg.jpeg",
                 gris: "img/remeragris.jpg.jpeg",
                 negra: "img/remeranegra.jpg.png"
@@ -155,65 +116,58 @@ document.addEventListener("DOMContentLoaded", () => {
 
             agregarAlCarrito({
                 id: `pers-${color}-${talle}-${frase.toLowerCase()}`,
-                titulo: `Remera ${color} personalizada (Talle ${talle}) - "${frase}"`,
-                precio: preciosPorColor[color] || 9000,
-                imagen: imagenesPorColor[color] || "img/remera.jpg.jpeg"
+                titulo: `Remera ${color} (Talle ${talle}) - "${frase}"`,
+                precio: precios[color] || 9000,
+                imagen: fotos[color] || "img/remera.jpg.jpeg"
             });
 
-            if (inputTexto) inputTexto.value = "";
-            if (estampaTexto) estampaTexto.textContent = "Tu Frase Aquí";
+            if (txtInput) txtInput.value = "";
+            if (estampa) estampa.textContent = "Tu Manifiesto Aquí";
         });
     }
 
-    // 4. RENDERIZADO Y EDICIÓN DEL CARRITO EN pages/carrito.html
     const listaCarrito = document.getElementById("lista-carrito");
-    const totalCarritoEl = document.getElementById("total-carrito");
-    const btnVaciarCarrito = document.getElementById("btn-vaciar-carrito");
-    const btnFinalizarCompra = document.getElementById("btn-finalizar-compra");
+    const totalEl = document.getElementById("total-carrito");
+    const btnVaciar = document.getElementById("btn-vaciar-carrito");
+    const btnComprar = document.getElementById("btn-finalizar-compra");
 
     function renderizarCarrito() {
         if (!listaCarrito) return;
-
         listaCarrito.innerHTML = "";
+
         if (carrito.length === 0) {
-            listaCarrito.innerHTML = "<p>Tu carrito está vacío. ¡Volvé al inicio para elegir o diseñar tu remera!</p>";
-            if (totalCarritoEl) totalCarritoEl.textContent = "$0";
+            listaCarrito.innerHTML = "<p>Tu carrito está vacío.</p>";
+            if (totalEl) totalEl.textContent = "$0";
             return;
         }
 
-        let totalGeneral = 0;
-
-        carrito.forEach((item, index) => {
-            const subtotal = item.precio * item.cantidad;
-            totalGeneral += subtotal;
-
-            const rutaImg = item.imagen.startsWith("http") || item.imagen.startsWith("../")
+        let total = 0;
+        carrito.forEach((item, i) => {
+            const sub = item.precio * item.cantidad;
+            total += sub;
+            const img = item.imagen.startsWith("../")
                 ? item.imagen
                 : `../${item.imagen}`;
 
             const fila = document.createElement("article");
             fila.className = "item-carrito";
             fila.innerHTML = `
-                <img src="${rutaImg}" alt="${item.titulo}" width="80">
+                <img src="${img}" alt="${item.titulo}" width="80">
                 <div class="item-info">
                     <h3>${item.titulo}</h3>
-                    <p>Precio unitario: $${item.precio}</p>
-                    <p>Subtotal: <strong>$${subtotal}</strong></p>
+                    <p>Precio: $${item.precio} | Subtotal: $${sub}</p>
                 </div>
                 <div class="item-controles">
-                    <button type="button" class="btn-restar" aria-label="Restar cantidad">-</button>
+                    <button type="button" class="btn-restar">-</button>
                     <span>${item.cantidad}</span>
-                    <button type="button" class="btn-sumar" aria-label="Sumar cantidad">+</button>
-                    <button type="button" class="btn-eliminar" aria-label="Eliminar producto">Eliminar</button>
+                    <button type="button" class="btn-sumar">+</button>
+                    <button type="button" class="btn-eliminar">Eliminar</button>
                 </div>
             `;
 
             fila.querySelector(".btn-restar").addEventListener("click", () => {
-                if (item.cantidad > 1) {
-                    item.cantidad--;
-                } else {
-                    carrito.splice(index, 1);
-                }
+                if (item.cantidad > 1) item.cantidad--;
+                else carrito.splice(i, 1);
                 guardarCarrito();
                 renderizarCarrito();
             });
@@ -225,7 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             fila.querySelector(".btn-eliminar").addEventListener("click", () => {
-                carrito.splice(index, 1);
+                carrito.splice(i, 1);
                 guardarCarrito();
                 renderizarCarrito();
             });
@@ -233,66 +187,52 @@ document.addEventListener("DOMContentLoaded", () => {
             listaCarrito.appendChild(fila);
         });
 
-        if (totalCarritoEl) {
-            totalCarritoEl.textContent = `$${totalGeneral}`;
-        }
+        if (totalEl) totalEl.textContent = `$${total}`;
     }
 
-    if (listaCarrito) {
-        renderizarCarrito();
-    }}
+    if (listaCarrito) renderizarCarrito();
 
-    if (btnVaciarCarrito) {
-        btnVaciarCarrito.addEventListener("click", () => {
+    if (btnVaciar) {
+        btnVaciar.addEventListener("click", () => {
             carrito = [];
             guardarCarrito();
             renderizarCarrito();
-            mostrarNotificacion("Carrito vaciado.");
+            mostrarAviso("Carrito vaciado.");
         });
     }
 
-    if (btnFinalizarCompra) {
-        btnFinalizarCompra.addEventListener("click", () => {
-            if (carrito.length === 0) {
-                mostrarNotificacion("El carrito está vacío.");
-                return;
-            }
+    if (btnComprar) {
+        btnComprar.addEventListener("click", () => {
+            if (carrito.length === 0) return mostrarAviso("El carrito está vacío.");
             carrito = [];
             guardarCarrito();
             renderizarCarrito();
-            mostrarNotificacion("¡Gracias por tu compra! Tu pedido está en preparación. 🎉");
+            mostrarAviso("¡Gracias por tu compra! Tu pedido está en camino.");
         });
     }
 
-    // 5. VALIDACIÓN DE FORMULARIO DE CONTACTO EN pages/contacto.html
     const formContacto = document.getElementById("form-contacto");
     if (formContacto) {
         formContacto.addEventListener("submit", (e) => {
             const nombre = document.getElementById("nombre").value.trim();
             const email = document.getElementById("email").value.trim();
-const mensaje = document.getElementById("mensaje").value.trim();
-const feedback = document.getElementById("mensaje-formulario");
-const emailValido = /^[^\s@]+@[^\s@]+.[^\s@]+$/.test(email);
-if (!nombre || !email || !mensaje) {
-e.preventDefault();
-if (feedback) {
-feedback.textContent = "Por favor, completá todos los campos obligatorios.";
-feedback.style.color = "red";
-}
-return;
-}
-if (!emailValido) {
-e.preventDefault();
-if (feedback) {
-feedback.textContent = "Ingresá un formato de correo electrónico válido.";
-feedback.style.color = "red";
-}
-return;
-}
-if (feedback) {
-feedback.textContent = "Enviando mensaje...";
-feedback.style.color = "green";
-}
+            const mensaje = document.getElementById("mensaje").value.trim();
+            const feedback = document.getElementById("mensaje-formulario");
+            const valido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+            if (!nombre || !email || !mensaje) {
+                e.preventDefault();
+                feedback.textContent = "Completá todos los campos obligatorios.";
+                feedback.style.color = "red";
+            } else if (!valido) {
+                e.preventDefault();
+                feedback.textContent = "Ingresá un correo electrónico válido.";
+                feedback.style.color = "red";
+            } else {
+                feedback.textContent = "Enviando mensaje...";
+                feedback.style.color = "green";
+            }
+        });
+    }
 });
-}
-});
+
