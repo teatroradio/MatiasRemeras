@@ -1,4 +1,4 @@
-/* Importación de Google Fonts (Consigna 3) */
+/* Importación de Google Fonts */
 @import url('https://googleapis.com');
 
 /* Reseteo general */
@@ -45,7 +45,6 @@ header {
     object-fit: contain;
 }
 
-
 .logo {
     color: #ffffff;
     font-size: 22px;
@@ -73,7 +72,7 @@ header {
     color: #ff4757;
 }
 
-/* Sección de Inicio / Bienvenida (Propiedad background cumplida) */
+/* Sección de Inicio / Bienvenida */
 .inicio {
     background: linear-gradient(135deg, rgba(26, 26, 26, 0.9), rgba(255, 71, 87, 0.85));
     color: #ffffff;
@@ -92,7 +91,7 @@ header {
     margin: 0 auto;
 }
 
-/* Sección Productos - FLEXBOX (Consigna 4) */
+/* Sección Productos */
 .productos-seccion {
     padding: 60px 5%;
 }
@@ -177,7 +176,7 @@ header {
     background-color: #ff4757;
 }
 
-/* Sección Reseñas - GRID (Consigna 4) */
+/* Sección Reseñas */
 .resenas-seccion {
     padding: 60px 5%;
     background-color: #ffffff;
@@ -205,7 +204,7 @@ header {
     color: #1a1a1a;
 }
 
-/* Estilos para el Personalizador Dinámico */
+/* Personalizador Dinámico */
 .personalizar-seccion {
     background-color: #ffffff;
     padding: 60px 5%;
@@ -369,7 +368,7 @@ footer {
     font-size: 14px;
 }
 
-/* Diseño Responsivo con Media Queries (Consigna 4) */
+/* Diseño Responsivo */
 @media (max-width: 768px) {
     .contacto-seccion,
     .carrito-seccion {
@@ -404,4 +403,5 @@ footer {
         font-size: 26px;
     }
 }
+
 
