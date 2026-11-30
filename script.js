@@ -46,45 +46,74 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 2. FETCH API: CARGAR PRODUCTOS DESDE productos.json
     const contenedorProductos = document.getElementById("contenedor-productos");
+
+    const productosRespaldo = [
+        {
+            id: 1,
+            titulo: "Remeras blancas",
+            descripcion: "Remera blanca estampada",
+            precio: 8000,
+            imagen: "img/remera.jpg.jpeg",
+            alt: "imagen remera blanca"
+        },
+        {
+            id: 2,
+            titulo: "Remeras grises",
+            descripcion: "Remera gris estampada",
+            precio: 9500,
+            imagen: "img/remeragris.jpg.jpeg",
+            alt: "imagen remera gris"
+        },
+        {
+            id: 3,
+            titulo: "Remeras negras",
+            descripcion: "Remera negra estampada",
+            precio: 11000,
+            imagen: "img/remeranegra.jpg.png",
+            alt: "imagen remera negra"
+        }
+    ];
+
+    function dibujarProductos(lista) {
+        if (!contenedorProductos) return;
+        contenedorProductos.innerHTML = "";
+        lista.forEach(prod => {
+            const article = document.createElement("article");
+            article.className = "card text-dark";
+            article.innerHTML = `
+                <img src="${prod.imagen}" alt="${prod.alt || prod.titulo}" width="300" />
+                <h3>${prod.titulo}</h3>
+                <p>${prod.descripcion}</p>
+                <p class="precio">$${prod.precio}</p>
+                <button class="btn btn-carrito bg-secondary text-dark">Agregar al carrito</button>
+            `;
+
+            const btn = article.querySelector(".btn-carrito");
+            btn.addEventListener("click", () => {
+                agregarAlCarrito({
+                    id: `base-${prod.id}`,
+                    titulo: prod.titulo,
+                    precio: prod.precio,
+                    imagen: prod.imagen
+                });
+            });
+
+            contenedorProductos.appendChild(article);
+        });
+    }
+
     if (contenedorProductos) {
         const rutaJson = window.location.pathname.includes("/pages/") ? "../productos.json" : "./productos.json";
 
         fetch(rutaJson)
             .then(response => {
-                if (!response.ok) throw new Error("No se pudo cargar productos.json");
+                if (!response.ok) throw new Error("Error al leer productos.json");
                 return response.json();
             })
-            .then(productos => {
-                contenedorProductos.innerHTML = "";
-                productos.forEach(prod => {
-                    const article = document.createElement("article");
-                    article.className = "card text-dark";
-                    article.innerHTML = `
-                        <img src="${prod.imagen}" alt="${prod.alt || prod.titulo}" width="300" />
-                        <h3>${prod.titulo}</h3>
-                        <p>${prod.descripcion}</p>
-                        <p class="precio">$${prod.precio}</p>
-                        <button class="btn btn-carrito bg-secondary text-dark">Agregar al carrito</button>
-                    `;
-
-                    const btn = article.querySelector(".btn-carrito");
-                    btn.addEventListener("click", () => {
-                        agregarAlCarrito({
-                            id: `base-${prod.id}`,
-                            titulo: prod.titulo,
-                            precio: prod.precio,
-                            imagen: prod.imagen
-                        });
-                    });
-
-                    contenedorProductos.appendChild(article);
-                });
-            })
-            .catch(error => {
-                console.error("Error cargando productos:", error);
-                contenedorProductos.innerHTML = "<p>Hubo un problema al cargar el catálogo de productos.</p>";
-            });
+            .then(productos => dibujarProductos(productos))
+            .catch(() => dibujarProductos(productosRespaldo));
     }
+
 
     // 3. PERSONALIZADOR DE REMERAS
     const colorSelect = document.getElementById("color-select");
