@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
         mostrarNotificacion(`"${producto.titulo}" agregada al carrito 🛒`);
     }
 
-    // Mensaje no intrusivo en el DOM (Consigna 7: manipulación del DOM para mensajes)
+    // Mensaje no intrusivo en el DOM
     function mostrarNotificacion(mensaje) {
         let aviso = document.getElementById("notificacion-dom");
         if (!aviso) {
@@ -42,13 +42,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 2500);
     }
 
-    // Inicializar contador al cargar cualquier página
     actualizarContador();
 
-    // 2. FETCH API: CARGAR PRODUCTOS DESDE productos.json (Consigna 7)
+    // 2. FETCH API: CARGAR PRODUCTOS DESDE productos.json
     const contenedorProductos = document.getElementById("contenedor-productos");
     if (contenedorProductos) {
-        // Detecta si estamos en /pages/ o en la raíz
         const rutaJson = window.location.pathname.includes("/pages/") ? "../productos.json" : "./productos.json";
 
         fetch(rutaJson)
@@ -88,7 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
     }
 
-    // 3. PERSONALIZADOR DE REMERAS (Vista previa + Agregado al carrito)
+    // 3. PERSONALIZADOR DE REMERAS
     const colorSelect = document.getElementById("color-select");
     const inputTexto = document.getElementById("texto-remera");
     const talleSelect = document.getElementById("talle-select");
@@ -138,7 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // 4. RENDERIZADO Y EDICIÓN DEL CARRITO EN pages/carrito.html (Consignas 8 y 9)
+    // 4. RENDERIZADO Y EDICIÓN DEL CARRITO EN pages/carrito.html
     const listaCarrito = document.getElementById("lista-carrito");
     const totalCarritoEl = document.getElementById("total-carrito");
     const btnVaciarCarrito = document.getElementById("btn-vaciar-carrito");
@@ -160,7 +158,6 @@ document.addEventListener("DOMContentLoaded", () => {
             const subtotal = item.precio * item.cantidad;
             totalGeneral += subtotal;
 
-            // Ajustar ruta de imagen si estamos dentro de /pages/
             const rutaImg = item.imagen.startsWith("http") || item.imagen.startsWith("../")
                 ? item.imagen
                 : `../${item.imagen}`;
@@ -238,5 +235,35 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // 5. VALIDACIÓN DE FORMULARIO DE CONTACTO EN pages/contacto.html (Consigna 7)
-
+    // 5. VALIDACIÓN DE FORMULARIO DE CONTACTO EN pages/contacto.html
+    const formContacto = document.getElementById("form-contacto");
+    if (formContacto) {
+        formContacto.addEventListener("submit", (e) => {
+            const nombre = document.getElementById("nombre").value.trim();
+            const email = document.getElementById("email").value.trim();
+const mensaje = document.getElementById("mensaje").value.trim();
+const feedback = document.getElementById("mensaje-formulario");
+const emailValido = /^[^\s@]+@[^\s@]+.[^\s@]+$/.test(email);
+if (!nombre || !email || !mensaje) {
+e.preventDefault();
+if (feedback) {
+feedback.textContent = "Por favor, completá todos los campos obligatorios.";
+feedback.style.color = "red";
+}
+return;
+}
+if (!emailValido) {
+e.preventDefault();
+if (feedback) {
+feedback.textContent = "Ingresá un formato de correo electrónico válido.";
+feedback.style.color = "red";
+}
+return;
+}
+if (feedback) {
+feedback.textContent = "Enviando mensaje...";
+feedback.style.color = "green";
+}
+});
+}
+});
