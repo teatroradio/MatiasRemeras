@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "titulo": "Remeras blancas",
+    "descripcion": "Remera blanca estampada 100% algodón premium.",
+    "precio": 8000,
+    "imagen": "img/remera.jpg.jpeg",
+    "alt": "imagen remera blanca"
+  },
+  {
+    "id": 2,
+    "titulo": "Remeras grises",
+    "descripcion": "Remera gris melange estampada de corte clásico.",
+    "precio": 9500,
+    "imagen": "img/remeragris.jpg.jpeg",
+    "alt": "imagen remera gris"
+  },
+  {
+    "id": 3,
+    "titulo": "Remeras negras",
+    "descripcion": "Remera negra absoluto estampada de alta durabilidad.",
+    "precio": 11000,
+    "imagen": "img/remeranegra.jpg.png",
+    "alt": "imagen remera negra"
+  }
+]
