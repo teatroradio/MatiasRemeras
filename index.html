@@ -3,21 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tu Remera - Tienda online de remeras personalizadas y estampadas. Diseñá tu propia remera con tus frases favoritas.">
+    <meta name="keywords" content="remeras personalizadas, remeras estampadas, tienda de remeras, diseño de remeras, e-commerce">
+    <meta name="author" content="Matías Alejandro Gramajo">
     <link rel="stylesheet" href="styles.css">
     <title>Tu Remera - Tienda de Remeras Personalizadas</title>
 </head>
 <body>
     <header>
         <div class="div-logo">
-            <img src="./img/logo.jpg" alt="LOGO" width="300" />
+            <img src="./img/logo.jpg" alt="Logo de Tu Remera" width="300">
             <a class="logo" href="./index.html">TU REMERA</a>
         </div>
-        <nav class="header-nav">
+        <nav class="header-nav" aria-label="Navegación principal">
             <ul>
                 <li><a href="./index.html">Inicio</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#resenas">Reseñas</a></li>
                 <li><a href="./pages/contacto.html">Contacto</a></li>
                 <li class="cart-menu">
-                    <a href="./pages/carrito.html" style="text-decoration: none; color: inherit;">
+                    <a href="./pages/carrito.html" aria-label="Ver carrito de compras" style="text-decoration: none; color: inherit;">
                         🛒 <span id="contador-carrito">0</span>
                     </a>
                 </li>
@@ -68,34 +73,30 @@
             </div>
         </section>
 
-        <section class="productos-seccion">
+        <section id="productos" class="productos-seccion">
             <h2 class="titulo-productos text-secondary">Nuestros Productos Base</h2>
-            <div class="contenedor-tarjetas">
-                
-                <article class="card text-dark">
-                    <img src="./img/remera.jpg.jpeg" alt="imagen remera blanca" width="300" />
-                    <h3>Remeras blancas</h3>
-                    <p>Remera blanca estampada</p>
-                    <p class="precio">$8000</p>
-                    <button class="btn btn-carrito bg-secondary text-dark">Agregar al carrito</button>
-                </article>
+            <!-- Contenedor vacío para renderizar dinámicamente los productos desde productos.json con fetch() -->
+            <div id="contenedor-productos" class="contenedor-tarjetas"></div>
+        </section>
 
-                <article class="card text-dark">
-                    <img src="./img/remeragris.jpg.jpeg" alt="imagen remera gris" width="300" />
-                    <h3>Remeras grises</h3>
-                    <p>Remera gris estampada</p>
-                    <p class="precio">$9500</p>
-                    <button class="btn btn-carrito bg-secondary text-dark">Agregar al carrito</button>
+        <section id="resenas" class="resenas-seccion">
+            <h2 class="titulo-productos">Lo que dicen nuestros clientes</h2>
+            <div class="contenedor-resenas">
+                <article class="resena-card">
+                    <h3>Lucas M.</h3>
+                    <p>⭐⭐⭐⭐⭐</p>
+                    <p>"Excelente calidad de algodón y el estampado quedó impecable. Súper recomendados."</p>
                 </article>
-
-                <article class="card text-dark">
-                    <img src="./img/remeranegra.jpg.png" alt="imagen remera negra" width="300" />
-                    <h3>Remeras negras</h3>
-                    <p>Remera negra estampada</p>
-                    <p class="precio">$11000</p>
-                    <button class="btn btn-carrito bg-secondary text-dark">Agregar al carrito</button>
+                <article class="resena-card">
+                    <h3>Sofía G.</h3>
+                    <p>⭐⭐⭐⭐⭐</p>
+                    <p>"Armé una remera con una frase de mi banda favorita y llegó rapidísimo."</p>
                 </article>
-
+                <article class="resena-card">
+                    <h3>Martín R.</h3>
+                    <p>⭐⭐⭐⭐⭐</p>
+                    <p>"Muy buena atención y los talles son reales. Volveré a pedir seguro."</p>
+                </article>
             </div>
         </section>
     </main>
@@ -107,3 +108,4 @@
     <script src="script.js"></script>
 </body>
 </html>
+
