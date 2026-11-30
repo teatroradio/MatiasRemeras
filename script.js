@@ -218,7 +218,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const email = document.getElementById("email").value.trim();
             const mensaje = document.getElementById("mensaje").value.trim();
             const feedback = document.getElementById("mensaje-formulario");
-            const valido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+         const valido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
             if (!nombre || !email || !mensaje) {
                 e.preventDefault();
