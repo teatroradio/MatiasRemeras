@@ -3,21 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Tu Remera - Tienda online de remeras personalizadas y estampadas. Diseñá tu propia remera con tus frases favoritas.">
-    <meta name="keywords" content="remeras personalizadas, remeras estampadas, tienda de remeras, diseño de remeras, e-commerce">
+    <meta name="description" content="Tu Remera | TuManifiesto - Lo que sos, puesto. Tu historia no se explica, se lleva. Tienda online de remeras personalizadas y estampadas.">
+    <meta name="keywords" content="TuManifiesto, remeras personalizadas, remeras estampadas, tienda de remeras, diseño de remeras, e-commerce">
     <meta name="author" content="Matías Alejandro Gramajo">
     <link rel="stylesheet" href="styles.css">
-    <title>Tu Remera - Tienda de Remeras Personalizadas</title>
+    <title>Tu Remera | TuManifiesto - Lo que sos, puesto</title>
 </head>
 <body>
     <header>
         <div class="div-logo">
-            <img src="./img/logo.jpg" alt="Logo de Tu Remera" width="300">
-            <a class="logo" href="./index.html">TU REMERA</a>
+            <img src="./img/logo.jpg" alt="Logo de Tu Remera - TuManifiesto" width="300">
+            <a class="logo" href="./index.html">TU REMERA <span style="font-weight: 400; font-size: 14px; color: #ff4757;">| TuManifiesto</span></a>
         </div>
         <nav class="header-nav" aria-label="Navegación principal">
             <ul>
                 <li><a href="./index.html">Inicio</a></li>
+                <li><a href="#personalizar">TuManifiesto</a></li>
                 <li><a href="#productos">Productos</a></li>
                 <li><a href="#resenas">Reseñas</a></li>
                 <li><a href="./pages/contacto.html">Contacto</a></li>
@@ -32,17 +33,17 @@
 
     <main>
         <section class="inicio">
-            <h1>Bienvenidos a Tu Remera. La tienda de remeras personalizadas</h1>
-            <p>Fútbol, música, cine, política, celebraciones, sarcasmo. Todo se puede decir a través de remeras. Llevá con orgullo eso que te gusta. Pedí "Tu Remera".</p>
+            <h1>Lo que sos, puesto.</h1>
+            <p>Tu historia no se explica, se lleva. Fútbol, música, cine, política, celebraciones, sarcasmo: creá tu remera con <strong>TuManifiesto</strong> y llevá con orgullo eso que te define.</p>
         </section>
 
-        <section class="personalizar-seccion">
-            <h2 class="titulo-productos">Diseñá tu propia remera</h2>
+        <section id="personalizar" class="personalizar-seccion">
+            <h2 class="titulo-productos">Creá TuManifiesto</h2>
             <div class="contenedor-personalizador">
                 
                 <div class="vista-previa">
                     <div id="remera-virtual" class="remera-blanca">
-                        <div id="estampa-texto">Tu Frase Aquí</div>
+                        <div id="estampa-texto">TuManifiesto Aquí</div>
                     </div>
                 </div>
 
@@ -57,7 +58,7 @@
                         </select>
 
                         <label for="texto-remera">Escribí tu frase o estampa:</label>
-                        <input type="text" id="texto-remera" placeholder="Ej: Sarcasmo Puro" maxlength="30">
+                        <input type="text" id="texto-remera" placeholder="Ej: Tu historia no se explica, se lleva" maxlength="40">
 
                         <label for="talle-select">Elegí tu talle:</label>
                         <select id="talle-select">
@@ -67,7 +68,7 @@
                             <option value="XL">XL</option>
                         </select>
 
-                        <button type="button" id="btn-agregar-personalizada" class="btn">Agregar Diseño al Carrito</button>
+                        <button type="button" id="btn-agregar-personalizada" class="btn">Agregar TuManifiesto al Carrito</button>
                     </form>
                 </div>
             </div>
@@ -80,7 +81,7 @@
         </section>
 
         <section id="resenas" class="resenas-seccion">
-            <h2 class="titulo-productos">Lo que dicen nuestros clientes</h2>
+            <h2 class="titulo-productos">Lo que dicen quienes llevan TuManifiesto</h2>
             <div class="contenedor-resenas">
                 <article class="resena-card">
                     <h3>Lucas M.</h3>
@@ -90,7 +91,7 @@
                 <article class="resena-card">
                     <h3>Sofía G.</h3>
                     <p>⭐⭐⭐⭐⭐</p>
-                    <p>"Armé una remera con una frase de mi banda favorita y llegó rapidísimo."</p>
+                    <p>"Armé mi TuManifiesto con una frase de mi banda favorita y llegó rapidísimo."</p>
                 </article>
                 <article class="resena-card">
                     <h3>Martín R.</h3>
@@ -102,7 +103,7 @@
     </main>
 
     <footer>
-        <p>&copy; 2026 Tu Remera. Todos los derechos reservados.</p>
+        <p>&copy; 2026 Tu Remera | TuManifiesto. Lo que sos, puesto. Todos los derechos reservados.</p>
     </footer>
 
     <script src="script.js"></script>
