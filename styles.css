@@ -34,16 +34,17 @@ header {
 
 .div-logo {
     display: flex;
-    align-items: center;
-    gap: 12px;
+    align-items: flex-end;
+    gap: 15px;
 }
 
 .div-logo img {
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    object-fit: cover;
+    width: 240px;
+    height: auto;
+    border-radius: 4px;
+    object-fit: contain;
 }
+
 
 .logo {
     color: #ffffff;
