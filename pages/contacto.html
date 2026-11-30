@@ -3,43 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../style.css">
+    <meta name="description" content="Contactate con Tu Remera para consultas, diseños personalizados y pedidos por mayor.">
+    <link rel="stylesheet" href="../styles.css">
     <title>Contacto - Tu Remera</title>
 </head>
 <body>
     <header>
         <div class="div-logo">
-            <img src="../img/logo.jpg" alt="LOGO" width="300" />
+            <img src="../img/logo.jpg" alt="Logo de Tu Remera" width="300">
             <a class="logo" href="../index.html">TU REMERA</a>
         </div>
-        <nav class="header-nav">
+        <nav class="header-nav" aria-label="Navegación principal">
             <ul>
                 <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#productos">Productos</a></li>
+                <li><a href="../index.html#resenas">Reseñas</a></li>
                 <li><a href="./contacto.html">Contacto</a></li>
+                <li class="cart-menu">
+                    <a href="./carrito.html" aria-label="Ver carrito de compras" style="text-decoration: none; color: inherit;">
+                        🛒 <span id="contador-carrito">0</span>
+                    </a>
+                </li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <section class="productos-seccion">
-            <h2 class="titulo-productos">Contacto</h2>
-            <div class="card" style="max-width: 500px; margin: 0 auto; text-align: left; padding: 30px;">
-                <p style="margin-bottom: 20px; text-align: center; color: #555;">¿Tenés un diseño personalizado en mente o querés hacer un pedido en cantidad? Escribinos por cualquiera de nuestros canales.</p>
-                
-                <div style="margin-bottom: 15px;">
-                    <strong>📧 Correo Electrónico:</strong>
-                    <p style="color: #666; margin-top: 3px;">info@turemera.com</p>
-                </div>
-                
-                <div style="margin-bottom: 15px;">
-                    <strong>📱 WhatsApp:</strong>
-                    <p style="color: #666; margin-top: 3px;">+54 9 351 563-7882</p>
-                </div>
+        <section class="contacto-seccion">
+            <h1 class="titulo-productos">Contacto</h1>
+            <p style="margin-bottom: 20px; text-align: center; color: #555;">
+                ¿Tenés un diseño personalizado en mente o querés hacer un pedido en cantidad? Completá el formulario o escribinos por nuestros canales.
+            </p>
 
-                <div style="margin-bottom: 5px;">
-                    <strong>📍 Ubicación:</strong>
-                    <p style="color: #666; margin-top: 3px;">Buenos Aires, Argentina</p>
-                </div>
+            <!-- Formulario funcional con Formspree (Reemplazá TU_CODIGO_FORMSPREE por tu ID real) -->
+            <form id="form-contacto" action="https://formspree.io" method="POST" novalidate>
+                <label for="nombre">Nombre completo:</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej: Matías Gramajo" required>
+
+                <label for="email">Correo electrónico:</label>
+                <input type="email" id="email" name="email" placeholder="Ej: tunombre@correo.com" required>
+
+                <label for="mensaje">Mensaje o consulta:</label>
+                <textarea id="mensaje" name="mensaje" rows="5" placeholder="Contanos qué diseño, color o talle estás buscando..." required></textarea>
+
+                <!-- Contenedor para mensajes de validación desde script.js -->
+                <p id="mensaje-formulario" aria-live="polite" style="font-weight: 600; min-height: 24px;"></p>
+
+                <button type="submit" class="btn">Enviar Mensaje</button>
+            </form>
+
+            <hr style="margin: 30px 0; border: none; border-top: 1px solid #eee;">
+
+            <div style="margin-bottom: 25px;">
+                <p style="margin-bottom: 8px;"><strong>📧 Correo Electrónico:</strong> info@turemera.com</p>
+                <p style="margin-bottom: 8px;"><strong>📱 WhatsApp:</strong> +54 9 351 563-7882</p>
+                <p><strong>📍 Ubicación:</strong> Buenos Aires, Argentina</p>
+            </div>
+
+            <!-- Multimedia: Mapa integrado con iframe (Consigna 5) -->
+            <div style="border-radius: 8px; overflow: hidden;">
+                <iframe
+                    title="Ubicación de Tu Remera en Buenos Aires"
+                    src="https://openstreetmap.org"
+                    width="100%"
+                    height="250"
+                    style="border: 0;"
+                    loading="lazy">
+                </iframe>
             </div>
         </section>
     </main>
@@ -47,5 +77,8 @@
     <footer>
         <p>&copy; 2026 Tu Remera. Todos los derechos reservados.</p>
     </footer>
+
+    <script src="../script.js"></script>
 </body>
 </html>
+
